@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WigMasterbyShakera Registration Page</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #001f3f, #003366, #0055aa);
+    color: white;
+}
+
+.container{
+    width: 60%;
+    margin: 1in auto;
+    padding: 20px;
+    background: rgba(0,0,50,0.7);
+    border: 2px solid #39ff14;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #39ff14;
+}
+
+h1{
+    text-align:center;
+    color:#39ff14;
+}
+
+.motto{
+    text-align:center;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.info{
+    text-align:center;
+    margin-bottom: 15px;
+}
+
+.section-title{
+    color:#39ff14;
+    margin-top:15px;
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:6px;
+    border:none;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#39ff14;
+    color:black;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+button:hover{
+    background:#2ecc71;
+}
+
+#message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+.small{
+    font-size: 12px;
+    color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>WigMasterbyShakera</h1>
+<p class="motto">"Slay Every Strand, Rule Every Look"</p>
+
+<div class="info">
+<strong>Why Register?</strong><br>
+Become a WigMaster doll to secure 20% discount on your first appointment and to have first preference during our busy season
+</div>
+
+<div class="section-title">Registration Form</div>
+
+<form id="regForm">
+
+<label>Username</label>
+<input type="text" id="username" placeholder="First and Last Name">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="6+ characters, upper/lower case, numbers or special characters">
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" placeholder="Re-enter password">
+
+<label>Email ID</label>
+<input type="text" id="email" placeholder="Enter a valid email">
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<div class="small">Must be 18 or older to register</div>
+
+<button type="button" onclick="validateForm()">Submit</button>
+
+</form>
+
+<div id="message"></div>
+</div>
+
+<script>
+function validateForm(){
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let email = document.getElementById("email").value.trim();
+    let dob = document.getElementById("dob").value;
+    let message = document.getElementById("message");
+
+    message.style.color = "red";
+
+    // Check empty fields
+    if(!username || !password || !confirmPassword || !email || !dob){
+        message.innerHTML = "All fields are required.";
+        return;
+    }
+
+    // Email validation
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)){
+        message.innerHTML = "Invalid email format.";
+        return;
+    }
+
+    // Password length and complexity
+    let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+    if(!passwordPattern.test(password)){
+        message.innerHTML = "Password must be 6+ chars with upper, lower case letters and numbers.";
+        return;
+    }
+
+    // Password match
+    if(password !== confirmPassword){
+        message.innerHTML = "Passwords do not match.";
+        return;
+    }
+
+    // Age validation (18+)
+    let birthDate = new Date(dob);
+    let today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let m = today.getMonth() - birthDate.getMonth();
+    if(m < 0 || (m === 0 && today.getDate() < birthDate.getDate())){
+        age--;
+    }
+
+    if(age < 18){
+        message.innerHTML = "You must be 18 or older to register.";
+        return;
+    }
+
+    message.style.color = "#39ff14";
+    message.innerHTML = "Registration successful! Welcome to WigMasterbyShakera ✨";
+}
+</script>
+
+</body>
+</html>
