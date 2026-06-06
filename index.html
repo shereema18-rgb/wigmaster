@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WigMasterbyShakera</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0047ab, #00c2ff);
+    overflow-x: hidden;
+    color: white;
+}
+
+/* HEADER */
+h1 {
+    font-family: "Brush Script MT", cursive;
+    font-size: 52px;
+    text-align: center;
+    margin-top: 20px;
+    animation: glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 5px #00ff99; }
+    50% { text-shadow: 0 0 25px #00ff99, 0 0 40px #00c2ff; }
+    100% { text-shadow: 0 0 5px #00ff99; }
+}
+
+.motto {
+    text-align: center;
+    font-style: italic;
+    font-family: "Times New Roman";
+    font-size: 14px;
+}
+
+.why {
+    text-align: center;
+    font-family: "Times New Roman";
+    font-size: 12px;
+    width: 80%;
+    margin: auto;
+}
+
+/* FLOATING WIGS BACKGROUND */
+.wig {
+    position: fixed;
+    width: 60px;
+    opacity: 0.6;
+    animation: floatUp 10s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* CONTAINER */
+.container {
+    width: 420px;
+    margin: 60px auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ff99;
+    position: relative;
+    z-index: 2;
+}
+
+/* INPUTS */
+label { display:block; margin-top:10px; }
+
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #00ff99;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PASSWORD STRENGTH */
+#strengthBar {
+    height: 10px;
+    width: 100%;
+    background: gray;
+    border-radius: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+#strength {
+    height: 10px;
+    width: 0%;
+    background: red;
+    transition: 0.3s;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: yellow;
+    top: -10px;
+    animation: fall 3s linear forwards;
+    z-index: 999;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* RESPONSIVE */
+@media (max-width:600px){
+    .container { width: 90%; }
+    h1 { font-size: 38px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING WIGS (BACKGROUND EFFECT) -->
+<script>
+function createWig() {
+    let wig = document.createElement("div");
+    wig.classList.add("wig");
+    wig.innerHTML = "💇🏽‍♀️";
+    wig.style.left = Math.random() * 100 + "vw";
+    wig.style.fontSize = (20 + Math.random() * 30) + "px";
+    wig.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(wig);
+
+    setTimeout(() => wig.remove(), 10000);
+}
+setInterval(createWig, 600);
+</script>
+
+<h1>WigMasterbyShakera</h1>
+<p class="motto">"Slay Every Day, The WigMaster Way"</p>
+
+<p class="why">
+Become a WigMaster doll to secure 20% discount on your first appointment and have first preference during our busy season
+</p>
+
+<div class="container">
+
+<!-- REGISTER -->
+<form onsubmit="return validateRegister()">
+
+<label>Username</label>
+<input type="text" id="username">
+
+<label>Password</label>
+<input type="password" id="password" oninput="checkStrength()">
+
+<div id="strengthBar">
+    <div id="strength"></div>
+</div>
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+
+<button>Submit</button>
+
+<div id="message"></div>
+</form>
+
+</div>
+
+<script>
+
+/* PASSWORD STRENGTH METER */
+function checkStrength() {
+    let pass = document.getElementById("password").value;
+    let bar = document.getElementById("strength");
+
+    let strength = 0;
+
+    if (pass.length >= 6) strength += 25;
+    if (/[A-Z]/.test(pass)) strength += 25;
+    if (/[0-9]/.test(pass)) strength += 25;
+    if (/[^A-Za-z0-9]/.test(pass)) strength += 25;
+
+    bar.style.width = strength + "%";
+
+    if (strength < 50) bar.style.background = "red";
+    else if (strength < 100) bar.style.background = "orange";
+    else bar.style.background = "#00ff99";
+}
+
+/* CONFETTI */
+function launchConfetti() {
+    for (let i = 0; i < 40; i++) {
+        let c = document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = ["#00ff99","#00c2ff","#ffffff","#ffff00"][Math.floor(Math.random()*4)];
+        c.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+/* VALIDATION */
+function validateRegister() {
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+    let email = document.getElementById("email").value;
+    let dob = document.getElementById("dob").value;
+
+    let msg = document.getElementById("message");
+    msg.style.color = "red";
+
+    if (!username || !password || !confirm || !email || !dob) {
+        msg.innerHTML = "All fields required!";
+        return false;
+    }
+
+    if (password !== confirm) {
+        msg.innerHTML = "Passwords do not match!";
+        return false;
+    }
+
+    if (password.length < 6) {
+        msg.innerHTML = "Weak password!";
+        return false;
+    }
+
+    let age = new Date().getFullYear() - new Date(dob).getFullYear();
+    if (age < 18) {
+        msg.innerHTML = "Must be 18+";
+        return false;
+    }
+
+    msg.style.color = "#00ff99";
+    msg.innerHTML = "Registration Successful ✨ Welcome WigMaster Doll!";
+
+    launchConfetti(); // 🎉 CONFETTI ON SUCCESS
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
